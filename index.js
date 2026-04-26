@@ -1,14 +1,15 @@
 /**
  * Generate password from allowed word
  */
+const crypto = require('crypto')
+
 const digits = '0123456789'
 const alphabets = 'abcdefghijklmnopqrstuvwxyz'
 const upperCase = alphabets.toUpperCase()
 const specialChars = '#!&@'
 
 function rand (min, max) {
-  const random = Math.random()
-  return Math.floor(random * (max - min) + min)
+  return crypto.randomInt(min, max + 1)
 }
 
 module.exports = {
